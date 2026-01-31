@@ -1,0 +1,170 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= BACKGROUND ================= */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background-image: url("https://mir-s3-cdn-cf.behance.net/project_modules/fs/ec6caf150825005.63010fb1e9799.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  font-family: 'Arial', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    rgba(0,0,0,0.65),
+    rgba(0,0,0,0.85)
+  );
+  z-index: -1;
+}
+
+/* ================= HEADER ================= */
+.top-header {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.top-header h1 {
+  font-size: 2.4em;
+  letter-spacing: 2px;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.8);
+}
+
+.welcome {
+  margin-top: 8px;
+  font-size: 1.2em;
+  color: #ddd;
+}
+
+/* ================= MAIN CONTAINER ================= */
+.home-container {
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* ================= GLASS CARD ================= */
+.glass-card {
+  width: 320px;
+  padding: 30px;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.35);
+
+  box-shadow:
+    0 25px 45px rgba(0,0,0,0.6),
+    inset 0 0 15px rgba(255,255,255,0.1);
+
+  transition: 0.4s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 35px 65px rgba(0,0,0,0.8),
+    0 0 25px rgba(167,139,250,0.6);
+}
+
+/* ================= MODE SECTION ================= */
+.mode-section {
+  display: flex;
+  gap: 35px;
+}
+
+.mode h2 {
+  margin-bottom: 10px;
+}
+
+.mode p {
+  font-size: 0.95em;
+  color: #e0e0e0;
+}
+
+/* ================= INFO SECTION ================= */
+.info-section {
+  display: flex;
+  gap: 35px;
+}
+
+/* ================= BUTTONS ================= */
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+
+  background: linear-gradient(135deg, #7c7cff, #9f7aea);
+  border: none;
+  border-radius: 14px;
+
+  font-size: 1.05em;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+  transition: 0.35s ease;
+}
+
+button:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 15px 35px rgba(0,0,0,0.9),
+    0 0 20px rgba(167,139,250,0.8);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ================= CRITICAL MODE ================= */
+.danger-btn {
+  background: linear-gradient(135deg, #ff4d4d, #b30000);
+}
+
+.critical:hover {
+  box-shadow:
+    0 35px 65px rgba(255,0,0,0.4),
+    0 0 25px rgba(255,0,0,0.6);
+}
+
+/* ================= FOOTER NAV ================= */
+.bottom-nav {
+  position: fixed;
+  bottom: 25px;
+
+  display: flex;
+  gap: 25px;
+
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(14px);
+  padding: 15px 30px;
+
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+.bottom-nav button {
+  width: 170px;
+  margin-top: 0;
+}

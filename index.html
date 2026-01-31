@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFE DRIVE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-card">
+  <h1>Welcome To Safe Drive India</h1>
+  <h2>Login</h2>
+
+  <div class="input-group">
+    <input type="text" required>
+    <label>Username</label>
+  </div>
+
+  <div class="input-group">
+    <input type="password" required>
+    <label>Password</label>
+  </div>
+
+  <h4>Forgot password?</h4>
+  <button id="loginBtn">LOGIN</button>
+</div>
+
+<script>
+  document.getElementById('loginBtn').addEventListener('click', function() {
+    window.location.href = 'dashboard.html';
+  });
+</script>
+
+</body>
+</html>

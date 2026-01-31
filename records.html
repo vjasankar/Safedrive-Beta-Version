@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFEDRIVE | My Records</title>
+  <link rel="stylesheet" href="home.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-header {
+      width: 100%;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin-top: 30px;
+      padding-bottom: 40px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .stat-card h3 {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .stat-card .value {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #38bdf8;
+      text-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+    }
+
+    .chart-container {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .history-list {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border-left: 4px solid #4b5563;
+      transition: transform 0.2s;
+    }
+
+    .history-item:hover {
+      transform: translateX(5px);
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .history-item.win { border-left-color: #22c55e; }
+    .history-item.loss { border-left-color: #ef4444; }
+
+    .btn-back {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <button class="btn-back" onclick="window.location.href='dashboard.html'">&#8592; Back</button>
+    <h1>Driving Records</h1>
+    <div style="width: 70px;"></div> <!-- Spacer for centering -->
+  </header>
+
+  <div class="container">
+    
+    <!-- STATS GRID -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>Best Distance</h3>
+        <div class="value" id="stat-best">0m</div>
+      </div>
+      <div class="stat-card">
+        <h3>Avg Distance</h3>
+        <div class="value" id="stat-avg-dist">0m</div>
+      </div>
+      <div class="stat-card">
+        <h3>Avg Speed</h3>
+        <div class="value" id="stat-avg-speed">0 km/h</div>
+      </div>
+      <div class="stat-card">
+        <h3>Total Incidents</h3>
+        <div class="value" id="stat-incidents">0</div>
+      </div>
+    </div>
+
+    <!-- GRAPH -->
+    <div class="chart-container">
+      <canvas id="performanceChart"></canvas>
+    </div>
+
+    <!-- HISTORY LIST -->
+    <div class="history-list">
+      <h2 style="margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">Recent Analysis</h2>
+      <div id="history-container">
+        <p style="text-align: center; color: #94a3b8;">No records found.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Load Data
+    const records = JSON.parse(localStorage.getItem('drivingRecords')) || [];
+
+    if (records.length > 0) {
+      // 1. Calculate Stats
+      let maxDist = 0;
+      let totalDist = 0;
+      let totalSpeed = 0;
+      let totalIncidents = 0;
+
+      records.forEach(r => {
+        if (r.distance > maxDist) maxDist = r.distance;
+        totalDist += r.distance;
+        totalSpeed += r.speed;
+        totalIncidents += r.incidents;
+      });
+
+      const avgDist = Math.round(totalDist / records.length);
+      const avgSpeed = Math.round(totalSpeed / records.length);
+
+      document.getElementById('stat-best').innerText = `${Math.round(maxDist)}m`;
+      document.getElementById('stat-avg-dist').innerText = `${avgDist}m`;
+      document.getElementById('stat-avg-speed').innerText = `${avgSpeed} km/h`;
+      document.getElementById('stat-incidents').innerText = totalIncidents;
+
+      // 2. Render Graph
+      const ctx = document.getElementById('performanceChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: records.map(r => r.date),
+          datasets: [
+            {
+              label: 'Distance (m)',
+              data: records.map(r => r.distance),
+              borderColor: '#38bdf8',
+              backgroundColor: 'rgba(56, 189, 248, 0.1)',
+              borderWidth: 2,
+              fill: true,
+              tension: 0.4,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Speed (km/h)',
+              data: records.map(r => r.speed),
+              borderColor: '#f472b6',
+              borderWidth: 2,
+              borderDash: [5, 5],
+              fill: false,
+              tension: 0.4,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#e2e8f0' } }
+          },
+          scales: {
+            x: { 
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              ticks: { color: '#94a3b8' }
+            },
+            y: {
+              type: 'linear',
+              display: true,
+              position: 'left',
+              grid: { color: 'rgba(255,255,255,0.1)' },
+              ticks: { color: '#38bdf8' },
+              title: { display: true, text: 'Distance (m)' }
+            },
+            y1: {
+              type: 'linear',
+              display: true,
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              ticks: { color: '#f472b6' },
+              title: { display: true, text: 'Speed (km/h)' }
+            }
+          }
+        }
+      });
+
+      // 3. Render History List
+      const historyContainer = document.getElementById('history-container');
+      historyContainer.innerHTML = '';
+      
+      // Show last 5 records, reversed
+      const recentRecords = records.slice().reverse().slice(0, 10);
+      
+      recentRecords.forEach(r => {
+        const item = document.createElement('div');
+        item.className = `history-item ${r.result}`;
+        
+        const outcome = r.result === 'win' ? 'SUCCESS' : 'FAILED';
+        const color = r.result === 'win' ? '#4ade80' : '#f87171';
+
+        item.innerHTML = `
+          <div>
+            <div style="font-weight: bold; color: white;">${r.date}</div>
+            <div style="font-size: 0.9rem; color: #cbd5e1;">Dist: ${r.distance}m | Speed: ${r.speed}km/h</div>
+          </div>
+          <div>
+            <span style="color: ${color}; font-weight: bold; letter-spacing: 1px;">${outcome}</span>
+          </div>
+        `;
+        historyContainer.appendChild(item);
+      });
+    }
+
+  </script>
+</body>
+</html>

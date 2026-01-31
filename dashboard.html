@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFEDRIVE | HOME</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <h1>SAFE DRIVE INDIA</h1>
+    <h2 class="welcome" id="welcomeMsg">Hello, Driver 👋</h2>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="home-container">
+
+    <!-- GAME MODES -->
+    <section class="mode-section">
+
+      <div class="glass-card mode normal">
+        <h2>Normal Driving Mode</h2>
+        <p>Practice safe and smooth driving</p>
+        <button>Start Driving</button>
+      </div>
+
+      <div class="glass-card mode critical">
+        <h2>Critical Driving Mode</h2>
+        <p>High risk & emergency situations</p>
+        <button class="danger-btn" id="criticalModeBtn">Start Driving</button>
+      </div>
+
+    </section>
+
+    <!-- STATS + AI -->
+    <section class="info-section">
+
+      <div class="glass-card">
+        <h2>Driving Stats</h2>
+        <p>Distance: 120 km</p>
+        <p>Avg Speed: 55 km/h</p>
+        <p>Incidents: 2</p>
+        <button>View Details</button>
+      </div> 
+
+      <div class="glass-card">
+        <h2>Smart AI Analysis</h2>
+        <p>Get personalized driving coaching</p>
+        <p>Expert tips & performance insights</p>
+        <button id="aiAnalysisBtn">View Analysis</button>
+      </div> 
+
+
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER NAV -->
+  <footer class="bottom-nav">
+    <button id="profileBtn">My Profile</button>
+    <button id="recordsBtn">Driving Records</button>
+    <button id="logoutBtn">Logout</button>
+  </footer>
+
+  <script>
+    // Load User Name
+    const savedName = localStorage.getItem('fullName');
+    if (savedName) {
+      document.getElementById('welcomeMsg').innerText = `Hello, ${savedName} 👋`;
+    }
+
+    document.getElementById('criticalModeBtn').addEventListener('click', function() {
+      window.location.href = 'game.html';
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      localStorage.clear(); // Clear all data
+      window.location.href = 'index.html';
+    });
+
+    document.getElementById('profileBtn').addEventListener('click', function() {
+      window.location.href = 'profile.html';
+    });
+
+    document.getElementById('recordsBtn').addEventListener('click', function() {
+      window.location.href = 'records.html';
+    });
+
+    document.getElementById('aiAnalysisBtn').addEventListener('click', function() {
+      window.location.href = 'analysis.html';
+    });
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Driver Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #1e1b4b);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+        }
+
+        .analysis-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            width: 90%;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .status-win { color: #00ff88; text-shadow: 0 0 20px rgba(0, 255, 136, 0.4); }
+        .status-loss { color: #ff4444; text-shadow: 0 0 20px rgba(255, 68, 68, 0.4); }
+
+        .report-box {
+            background: rgba(0, 0, 0, 0.6);
+            border-left: 4px solid #7c7cff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+            white-space: pre-wrap;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            color: white;
+            min-width: 120px;
+        }
+
+        .btn-home { background: #4b5563; }
+        .btn-retry { background: #eab308; color: black; }
+        .btn-next { background: #22c55e; }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="analysis-container">
+        <h1 id="result-title">ANALYZING...</h1>
+        
+        <div class="report-box" id="ai-report">
+            Loading performance data...
+        </div>
+
+        <div class="btn-group" id="action-buttons">
+            <!-- Buttons injected by JS -->
+        </div>
+    </div>
+
+    <script>
+        // Load Data
+        const result = localStorage.getItem('gameResult'); // 'win' or 'loss'
+        const analysis = localStorage.getItem('gameAnalysis');
+
+        const titleEl = document.getElementById('result-title');
+        const reportEl = document.getElementById('ai-report');
+        const btnsEl = document.getElementById('action-buttons');
+
+        if (result === 'win') {
+            titleEl.innerText = "MISSION ACCOMPLISHED";
+            titleEl.classList.add('status-win');
+            playSound('success');
+        } else {
+            titleEl.innerText = "MISSION FAILED";
+            titleEl.classList.add('status-loss');
+            playSound('fail');
+        }
+
+        // Typewriter Effect for Report
+        let i = 0;
+        reportEl.innerText = "";
+        function typeWriter() {
+            if (i < analysis.length) {
+                reportEl.innerText += analysis.charAt(i);
+                i++;
+                setTimeout(typeWriter, 15); // Speed of typing
+            }
+        }
+        setTimeout(typeWriter, 500);
+
+        // Buttons
+        const btnHome = `<button class="btn-action btn-home" onclick="window.location.href='dashboard.html'">Home</button>`;
+        const btnRetry = `<button class="btn-action btn-retry" onclick="window.location.href='game.html'">Try Again</button>`;
+        const btnNext = `<button class="btn-action btn-next" onclick="window.location.href='game.html'">Next Level ⮕</button>`;
+
+        if (result === 'win') {
+            btnsEl.innerHTML = btnHome + btnRetry + btnNext;
+        } else {
+            btnsEl.innerHTML = btnHome + btnRetry;
+        }
+
+        function playSound(type) {
+            // Placeholder for sound effects if user wants them later
+        }
+    </script>
+
+</body>
+</html>

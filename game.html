@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SAFE DRIVE - Simulator</title>
+    <style>
+        body { 
+            margin: 0; 
+            overflow: hidden; 
+            background: #aaccff; 
+            font-family: 'Arial', sans-serif; 
+        }
+
+        /* --- CONTROLS OVERLAY --- */
+        #ui { 
+            position: absolute; 
+            top: 20px; 
+            left: 20px; 
+            color: white; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8); 
+            z-index: 10; 
+            pointer-events: none; 
+        }
+        #speed { 
+            font-size: 4rem; 
+            font-weight: 900; 
+            color: #00ffcc; 
+            font-family: 'Courier New', Courier, monospace;
+        }
+        #score { 
+            font-size: 1.2rem; 
+            margin-top: 5px; 
+            font-weight: bold;
+        }
+        #status {
+            font-size: 1.2rem;
+            color: #ffaa00;
+            margin-top: 5px;
+        }
+
+        /* --- INSTRUCTOR OVERLAY --- */
+        #instructor {
+            position: absolute;
+            top: 15%;
+            width: 100%;
+            text-align: center;
+            color: #ff3333;
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0px #000;
+            display: none;
+            background: rgba(0,0,0,0.4);
+            padding: 15px 0;
+            backdrop-filter: blur(4px);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- GEARBOX VISUAL --- */
+        #gearbox {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, #333 0%, #000 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #fff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.6);
+        }
+        #gear-display {
+            font-size: 3.5rem;
+            color: #00ffcc;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* --- CONTROLS HINT --- */
+        .controls-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(0,0,0,0.6);
+            padding: 15px 20px;
+            border-radius: 12px;
+            color: #eee;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* --- MODALS (Game Over / Success) --- */
+        .modal {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        .modal h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: white;
+            text-transform: uppercase;
+        }
+        .modal p {
+            font-size: 1.5rem;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 20px;
+        }
+        .btn-action {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-retry { background: #ffaa00; color: #000; }
+        .btn-home { background: #666; color: white; }
+        .btn-next { background: #00ff88; color: #000; }
+        .btn-exit { background: #ff4444; color: white; }
+        
+        .btn-action:hover { transform: scale(1.05); }
+
+    </style>
+</head>
+<body>
+
+    <!-- Instructor Message -->
+    <div id="instructor"></div>
+
+    <!-- Gameplay UI -->
+    <div id="ui">
+        <div id="speed">0 KM/H</div>
+        <div id="status">STATUS: NEUTRAL</div>
+        <div id="score">Distance: 0m</div>
+    </div>
+
+    <!-- Gearbox Display -->
+    <div id="gearbox">
+        <span id="gear-display">N</span>
+    </div>
+
+    <!-- Controls Hint -->
+    <div class="controls-hint">
+        <b>CONTROLS</b><br>
+        ⬆️ Accelerate | ⬇️ Brake<br>
+        ⬅️➡️ Steering<br>
+        <b>Z</b>: Shift Down | <b>X</b>: Shift Up<br>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="modal-gameover" class="modal">
+        <h1 style="color: #ff4444;">Collision!</h1>
+        <p>You crashed. Stay focused and try again.</p>
+        <div id="feedback-fail" class="feedback-box"></div>
+        <div class="btn-group">
+            <button class="btn-action btn-home" onclick="window.location.href='dashboard.html'">Home</button>
+            <button class="btn-action btn-retry" onclick="location.reload()">Try Again</button>
+        </div>
+    </div>
+
+    <!-- Level Complete Modal -->
+    <div id="modal-success" class="modal">
+        <h1 style="color: #00ff88;">Well Done!</h1>
+        <p>You handled the situation perfectly.</p>
+        <div id="feedback-success" class="feedback-box"></div>
+        <div class="btn-group">
+            <button class="btn-action btn-home" onclick="window.location.href='dashboard.html'">Home</button>
+            <button class="btn-action btn-exit" onclick="window.location.href='index.html'">Exit</button>
+            <button class="btn-action btn-next" onclick="location.reload()">Next Level ⮕</button>
+        </div>
+    </div>
+
+    <script type="module" src="game.js?v=12"></script>
+
+</body>
+</html>

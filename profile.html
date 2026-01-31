@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFE DRIVE | My Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-card" style="width: 400px;">
+        <h1>My Profile</h1>
+        <h2>User Details</h2>
+
+        <div class="input-group">
+            <input type="text" id="fullName" placeholder=" " required>
+            <label>Full Name</label>
+        </div>
+
+        <div class="input-group">
+            <input type="number" id="age" placeholder=" " required>
+            <label>Age</label>
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="licenseNumber" placeholder=" " required>
+            <label>License Number</label>
+        </div>
+
+        <div class="input-group">
+            <input type="number" id="experience" placeholder=" " required>
+            <label>Experience (Years)</label>
+        </div>
+
+        <button onclick="saveProfile()">SAVE CHANGES</button>
+        <button onclick="window.location.href='dashboard.html'" style="background: linear-gradient(135deg, #6b7280, #4b5563); margin-top: 10px;">BACK TO DASHBOARD</button>
+    </div>
+
+    <script>
+        // Load data on start
+        window.onload = function() {
+            if(localStorage.getItem('fullName')) document.getElementById('fullName').value = localStorage.getItem('fullName');
+            if(localStorage.getItem('age')) document.getElementById('age').value = localStorage.getItem('age');
+            if(localStorage.getItem('licenseNumber')) document.getElementById('licenseNumber').value = localStorage.getItem('licenseNumber');
+            if(localStorage.getItem('experience')) document.getElementById('experience').value = localStorage.getItem('experience');
+        };
+
+        function saveProfile() {
+            // Save to LocalStorage
+            localStorage.setItem('fullName', document.getElementById('fullName').value);
+            localStorage.setItem('age', document.getElementById('age').value);
+            localStorage.setItem('licenseNumber', document.getElementById('licenseNumber').value);
+            localStorage.setItem('experience', document.getElementById('experience').value);
+
+            // Visual feedback
+            const btn = document.querySelector('button[onclick="saveProfile()"]');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "SAVED!";
+            btn.style.background = "linear-gradient(135deg, #10b981, #059669)";
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = "linear-gradient(135deg, #7c7cff, #9f7aea)";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
